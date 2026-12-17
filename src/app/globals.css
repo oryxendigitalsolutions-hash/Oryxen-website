@@ -1,26 +1,217 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surface & Base Colors */
+  --color-background: #03060B;
+  --color-foreground: #F0F4F8;
+  --color-surface: #080F1A;
+  --color-surface-hover: #0D1726;
+  --color-surface-elevated: #111F33;
+  --color-surface-card: rgba(8, 15, 26, 0.7);
+
+  /* Primary Accent: Electric Blue */
+  --color-primary: #168CFF;
+  --color-primary-hover: #339CFF;
+  --color-primary-active: #0B74DB;
+  --color-primary-dim: rgba(22, 140, 255, 0.12);
+  --color-primary-glow: rgba(22, 140, 255, 0.3);
+
+  /* Secondary Accent: Cyan (Used Sparingly) */
+  --color-accent: #00D2FF;
+  --color-accent-hover: #38DEFF;
+  --color-accent-dim: rgba(0, 210, 255, 0.12);
+  --color-accent-glow: rgba(0, 210, 255, 0.25);
+
+  /* Borders & Dividers */
+  --color-border: rgba(22, 140, 255, 0.12);
+  --color-border-subtle: rgba(126, 139, 155, 0.15);
+  --color-border-hover: rgba(22, 140, 255, 0.35);
+  --color-border-active: rgba(22, 140, 255, 0.6);
+
+  /* Typography Colors */
+  --color-text-primary: #F0F4F8;
+  --color-text-secondary: #7E8B9B;
+  --color-text-muted: #546274;
+
+  /* Typography Families */
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-sans);
+  --font-signature: var(--font-signature), "Alex Brush", cursive;
+  --font-handwriting: var(--font-handwriting), "Caveat", cursive;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base resets & typography */
+html {
+  /* No scroll-behavior: smooth — native scroll only. Anchor links use
+     scrollIntoView; scroll-padding-top handles the sticky navbar offset. */
+  scroll-padding-top: 110px;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Each section gets a matching scroll-margin so anchor jumps land cleanly */
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection */
+::selection {
+  background: rgba(22, 140, 255, 0.3);
+  color: #FFFFFF;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #03060B;
+}
+::-webkit-scrollbar-thumb {
+  background: #111F33;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #168CFF;
+}
+
+/* Accessible focus visible ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Utility Glow Classes */
+.glow-primary-sm {
+  box-shadow: 0 0 15px rgba(22, 140, 255, 0.15);
+}
+
+.glow-primary-md {
+  box-shadow: 0 0 30px rgba(22, 140, 255, 0.25);
+}
+
+.glow-primary-lg {
+  box-shadow: 0 0 50px rgba(22, 140, 255, 0.35);
+}
+
+.glow-accent-sm {
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+}
+
+.glass-panel {
+  background: rgba(8, 15, 26, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(13, 23, 38, 0.8);
+  border-color: var(--color-border-hover);
+  box-shadow: 0 0 25px rgba(22, 140, 255, 0.12);
+}
+
+.font-signature {
+  font-family: var(--font-signature), "Alex Brush", cursive;
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting), "Caveat", cursive;
+}
+
+
+/* =========================================================
+   Animation helpers
+   ========================================================= */
+
+/* Gradient text shine — applied to .text-shine elements */
+@keyframes textShine {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.text-shine {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 30%,
+    #fff 50%,
+    var(--color-accent) 70%,
+    var(--color-primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shine {
+    animation: none;
+    background: var(--color-primary);
+    -webkit-text-fill-color: initial;
+    color: var(--color-primary);
+  }
+}
+
+/* SVG path draw utility */
+.svg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  pathLength: 1;
+}
+
+/* Floating blob ambient animation */
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33%       { transform: translate(20px, -20px) scale(1.04); }
+  66%       { transform: translate(-15px, 15px) scale(0.97); }
+}
+
+.blob-float {
+  animation: blobFloat 18s ease-in-out infinite;
+}
+
+.blob-float-slow {
+  animation: blobFloat 22s ease-in-out infinite;
+  animation-delay: -6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-float,
+  .blob-float-slow {
+    animation: none;
+  }
 }
