@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { ArrowRight, Mail } from "lucide-react";
 import {
   Container,
@@ -25,13 +25,13 @@ export default function Contact() {
       withDivider
       className="bg-background relative overflow-hidden flex items-center justify-center min-h-[560px]"
     >
-      {/* Restrained Animated Blue Wireframe / Wave Background */}
+      {/* Restrained Blue Wireframe Background — blobs static, wave replaced with opacity pulse */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
-        {/* Ambient Glows — CSS blobs */}
-        <div className="blob-float absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-primary/12 rounded-full blur-[140px]" />
-        <div className="blob-float-slow absolute top-1/4 right-1/4 w-72 h-72 bg-accent/10 rounded-full blur-[100px]" />
+        {/* Static ambient glows — no animation on blurred elements */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-primary/12 rounded-full blur-[80px]" />
+        <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-accent/10 rounded-full blur-[60px]" />
 
-        {/* Animated Perspective Wireframe Lines */}
+        {/* Static wireframe SVG — d-path morph removed, replaced with static paths + opacity fade */}
         <svg
           className="absolute inset-0 w-full h-full opacity-20"
           xmlns="http://www.w3.org/2000/svg"
@@ -50,23 +50,11 @@ export default function Contact() {
             </linearGradient>
           </defs>
 
-          {/* Undulating Horizon Waves */}
-          <motion.path
+          {/* Static filled wave shape — no path morph */}
+          <path
             d="M0,350 Q300,320 600,350 T1200,350 L1200,600 L0,600 Z"
             fill="url(#wave-grad-vertical)"
             opacity="0.3"
-            animate={
-              shouldReduceMotion
-                ? undefined
-                : {
-                    d: [
-                      "M0,350 Q300,320 600,350 T1200,350 L1200,600 L0,600 Z",
-                      "M0,360 Q300,380 600,340 T1200,360 L1200,600 L0,600 Z",
-                      "M0,350 Q300,320 600,350 T1200,350 L1200,600 L0,600 Z",
-                    ],
-                  }
-            }
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           />
 
           {/* Wireframe Mesh Grid Lines */}

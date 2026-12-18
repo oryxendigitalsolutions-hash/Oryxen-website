@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { scrollToSection } from "@/design-system";
 import { EASE } from "@/lib/motion";
 import Magnetic from "./Magnetic";
+import { useShineInView } from "@/hooks/useShineInView";
 
 /** Splits a string into word-reveal spans */
 function WordReveal({
@@ -51,6 +52,7 @@ function WordReveal({
 
 export default function CtaScene() {
   const reduced = useReducedMotion() ?? false;
+  const shineRef = useShineInView<HTMLHeadingElement>();
 
   return (
     <section
@@ -61,9 +63,11 @@ export default function CtaScene() {
       <div className="absolute inset-0 bg-background pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#0a1628] via-background to-[#060b14] pointer-events-none" />
 
-      {/* Ambient glows */}
-      <div className="blob-float absolute top-1/4 left-1/4 w-[600px] h-[400px] bg-primary/15 rounded-full blur-[160px] pointer-events-none" />
-      <div className="blob-float-slow absolute bottom-1/4 right-1/4 w-[500px] h-[350px] bg-accent/10 rounded-full blur-[140px] pointer-events-none" />
+      {/* Ambient glows — static blur, no blob animation */}
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[400px] rounded-full bg-primary/15 blur-[80px] pointer-events-none"
+           style={{ transform: "translateZ(0)" }} />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[350px] rounded-full bg-accent/10 blur-[80px] pointer-events-none"
+           style={{ transform: "translateZ(0)" }} />
 
       {/* Decorative grid lines */}
       <div
@@ -94,7 +98,10 @@ export default function CtaScene() {
         </h2>
 
         {/* Line 2 — word reveal + gradient shine */}
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold font-display leading-[1.05] tracking-tight mb-10">
+        <h2
+          ref={shineRef}
+          className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold font-display leading-[1.05] tracking-tight mb-10"
+        >
           <WordReveal
             text="YOUR BRAND."
             stagger={0.08}
@@ -128,7 +135,7 @@ export default function CtaScene() {
             <button
               type="button"
               onClick={() => scrollToSection("contact")}
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-primary text-white font-medium text-base shadow-[0_0_30px_rgba(22,140,255,0.4)] hover:shadow-[0_0_45px_rgba(22,140,255,0.6)] hover:bg-primary-hover transition-all duration-200"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-primary text-white font-medium text-base shadow-[0_0_30px_rgba(22,140,255,0.4)] hover:bg-primary-hover transition-colors duration-200"
             >
               Start a Project
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

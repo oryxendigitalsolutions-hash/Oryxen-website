@@ -15,9 +15,12 @@ import {
 } from "@/design-system";
 import Typewriter from "./Typewriter";
 import Magnetic from "./Magnetic";
+import { useShineInView } from "@/hooks/useShineInView";
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
+
+  const shineRef = useShineInView<HTMLSpanElement>();
 
   // Refs for the GSAP mount timeline
   const labelRef = useRef<HTMLDivElement>(null);
@@ -128,14 +131,22 @@ export default function Hero() {
           sizes="100vw"
         />
 
-        {/* Ambient blobs — CSS animation for loops, no Framer overhead */}
-        <div
-          className="blob-float absolute -top-32 right-1/4 w-[450px] h-[450px] bg-primary/20 rounded-full blur-[140px] pointer-events-none"
-          style={shouldReduceMotion ? undefined : undefined}
-        />
-        <div
-          className="blob-float-slow absolute top-1/3 -right-20 w-[520px] h-[520px] bg-accent/15 rounded-full blur-[150px] pointer-events-none"
-        />
+        {/* Ambient blobs — split into static blur layer + animated opacity layer */}
+        {/* Pattern: outer div holds the blur (static, no repainting); inner div animates only opacity */}
+        <div className="absolute -top-32 right-1/4 w-[450px] h-[450px] pointer-events-none"
+             style={{ transform: "translateZ(0)" }}>
+          <div className="w-full h-full rounded-full bg-primary/20 blur-[80px]" />
+          {!shouldReduceMotion && (
+            <div className="blob-float absolute inset-0 rounded-full bg-primary/8" />
+          )}
+        </div>
+        <div className="absolute top-1/3 -right-20 w-[520px] h-[520px] pointer-events-none"
+             style={{ transform: "translateZ(0)" }}>
+          <div className="w-full h-full rounded-full bg-accent/15 blur-[80px]" />
+          {!shouldReduceMotion && (
+            <div className="blob-float-slow absolute inset-0 rounded-full bg-accent/6" />
+          )}
+        </div>
 
         {/* Readability gradients */}
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:w-[58%] pointer-events-none" />
@@ -171,7 +182,10 @@ export default function Hero() {
               {/* SVG underline sits beneath this line */}
               <span className="relative inline-block">
                 <span
-                  ref={sublineRef}
+                  ref={(node) => {
+                    (sublineRef as React.MutableRefObject<HTMLSpanElement | null>).current = node;
+                    (shineRef as React.MutableRefObject<HTMLSpanElement | null>).current = node;
+                  }}
                   className="text-shine font-bold block"
                   style={gsapInitial}
                 >
@@ -269,30 +283,22 @@ export default function Hero() {
                 className="scale-90 opacity-60 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
               />
 
-              {/* Float animation via CSS — cheaper than Framer for a continuous loop */}
+              {/* Float animation — pure transform, single keyframe defined in globals.css */}
               <div
                 className="relative z-10 w-full flex items-center justify-center"
                 style={
                   shouldReduceMotion
                     ? undefined
-                    : {
-                        animation: "heroLogoFloat 6s ease-in-out infinite",
-                      }
+                    : { animation: "heroLogoFloat 6s ease-in-out infinite", transform: "translateZ(0)" }
                 }
               >
-                <style>{`
-                  @keyframes heroLogoFloat {
-                    0%, 100% { transform: translateY(-5px); }
-                    50%       { transform: translateY(5px); }
-                  }
-                `}</style>
                 <Image
                   src="/images/oryxen-logo-transparent.png"
                   alt="Oryxen Studios 3D Emblem"
                   width={592}
                   height={344}
                   priority
-                  className="w-full h-auto object-contain drop-shadow-[0_0_55px_rgba(22,140,255,0.38)] select-none pointer-events-none"
+                  className="w-full h-auto object-contain select-none pointer-events-none"
                 />
               </div>
             </div>

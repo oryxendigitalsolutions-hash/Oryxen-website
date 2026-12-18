@@ -20,16 +20,27 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
 /**
  * Scrolls to a section by ID.
+ * Uses Lenis when available (smooth wheel active), falls back to scrollIntoView.
  * scroll-padding-top: 110px in globals.css handles the sticky navbar offset.
  */
 export function scrollToSection(id: string, shouldReduceMotion?: boolean | null) {
   if (typeof window === "undefined") return;
   const el = document.getElementById(id);
   if (!el) return;
+
   const prefersReduced =
     shouldReduceMotion ??
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+
+  const lenis = (window as unknown as Record<string, unknown>).__lenis as
+    | { scrollTo: (target: HTMLElement, opts: { offset: number; duration: number }) => void }
+    | undefined;
+
+  if (lenis && !prefersReduced) {
+    lenis.scrollTo(el, { offset: -110, duration: 1.1 });
+  } else {
+    el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+  }
 }
 
 export interface RevealProps extends Omit<HTMLMotionProps<"div">, "children"> {

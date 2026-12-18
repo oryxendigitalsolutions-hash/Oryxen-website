@@ -178,20 +178,22 @@ function Scene({
           </button>
         </div>
 
-        {/* Right — logo / emblem */}
+        {/* Right — logo / emblem: only render image for the active scene to avoid 4 composited layers */}
         <div className="hidden lg:flex items-center justify-center relative">
           <div
-            className="absolute w-[420px] h-[420px] rounded-full blur-[120px] pointer-events-none opacity-30"
-            style={{ background: scene.accent }}
+            className="absolute w-[320px] h-[320px] rounded-full blur-[60px] pointer-events-none opacity-25"
+            style={{ background: scene.accent, transform: "translateZ(0)" }}
           />
-          <Image
-            src="/images/oryxen-logo-transparent.png"
-            alt="Oryxen Studios"
-            width={520}
-            height={300}
-            priority={i === 0}
-            className="relative z-10 w-full max-w-[420px] h-auto object-contain drop-shadow-[0_0_60px_rgba(22,140,255,0.4)] select-none pointer-events-none"
-          />
+          {active && (
+            <Image
+              src="/images/oryxen-logo-transparent.png"
+              alt="Oryxen Studios"
+              width={520}
+              height={300}
+              priority={i === 0}
+              className="relative z-10 w-full max-w-[420px] h-auto object-contain drop-shadow-[0_0_40px_rgba(22,140,255,0.3)] select-none pointer-events-none"
+            />
+          )}
         </div>
       </div>
     </motion.div>
@@ -216,11 +218,14 @@ export default function ScrollScenes() {
   });
 
   const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(
-      Math.min(SCENES.length - 1, Math.max(0, Math.floor(v * SCENES.length)))
-    );
+    const next = Math.min(SCENES.length - 1, Math.max(0, Math.floor(v * SCENES.length)));
+    if (next !== activeRef.current) {
+      activeRef.current = next;
+      setActive(next);
+    }
   });
 
   const n = SCENES.length;

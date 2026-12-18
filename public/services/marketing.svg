@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050A14"/>
+      <stop offset="100%" stop-color="#061822"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#00D1FF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#00D1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5FF"/>
+      <stop offset="100%" stop-color="#00D1FF"/>
+    </linearGradient>
+    <linearGradient id="barVert" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0EA5FF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#00D1FF"/>
+    </linearGradient>
+    <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5FF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0EA5FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- Grid -->
+  <g stroke="#00D1FF" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="125" x2="1600" y2="125"/><line x1="0" y1="250" x2="1600" y2="250"/>
+    <line x1="0" y1="375" x2="1600" y2="375"/><line x1="0" y1="500" x2="1600" y2="500"/>
+    <line x1="0" y1="625" x2="1600" y2="625"/><line x1="0" y1="750" x2="1600" y2="750"/>
+    <line x1="0" y1="875" x2="1600" y2="875"/>
+    <line x1="200" y1="0" x2="200" y2="1000"/><line x1="400" y1="0" x2="400" y2="1000"/>
+    <line x1="600" y1="0" x2="600" y2="1000"/><line x1="800" y1="0" x2="800" y2="1000"/>
+    <line x1="1000" y1="0" x2="1000" y2="1000"/><line x1="1200" y1="0" x2="1200" y2="1000"/>
+    <line x1="1400" y1="0" x2="1400" y2="1000"/>
+  </g>
+
+  <!-- Main dashboard panel -->
+  <rect x="160" y="100" width="1280" height="800" rx="20" fill="#08111F" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1.5"/>
+
+  <!-- Dashboard header -->
+  <rect x="160" y="100" width="1280" height="56" rx="20" fill="#0D1E38"/>
+  <rect x="160" y="130" width="1280" height="26" fill="#0D1E38"/>
+  <rect x="190" y="118" width="140" height="20" rx="10" fill="#0EA5FF" fill-opacity="0.15"/>
+  <rect x="195" y="124" width="80" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.6"/>
+
+  <!-- Date range pill -->
+  <rect x="1240" y="114" width="160" height="28" rx="14" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.2" stroke-width="1"/>
+  <rect x="1252" y="122" width="100" height="10" rx="5" fill="#0EA5FF" fill-opacity="0.3"/>
+
+  <!-- KPI tiles row -->
+  <rect x="180" y="174" width="280" height="110" rx="12" fill="#0D1E38"/>
+  <rect x="200" y="190" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="200" y="210" width="140" height="22" rx="6" fill="url(#barGrad)" fill-opacity="0.8"/>
+  <rect x="200" y="242" width="60" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.4"/>
+  <!-- up arrow indicator -->
+  <polygon points="380,228 390,210 400,228" fill="#0EA5FF" fill-opacity="0.7"/>
+  <rect x="380" y="232" width="22" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.4"/>
+
+  <rect x="480" y="174" width="280" height="110" rx="12" fill="#0D1E38"/>
+  <rect x="500" y="190" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="500" y="210" width="140" height="22" rx="6" fill="#00D1FF" fill-opacity="0.7"/>
+  <rect x="500" y="242" width="60" height="8" rx="4" fill="#00D1FF" fill-opacity="0.4"/>
+  <polygon points="680,228 690,210 700,228" fill="#00D1FF" fill-opacity="0.7"/>
+
+  <rect x="780" y="174" width="280" height="110" rx="12" fill="#0D1E38"/>
+  <rect x="800" y="190" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="800" y="210" width="140" height="22" rx="6" fill="url(#barGrad)" fill-opacity="0.6"/>
+  <rect x="800" y="242" width="60" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.4"/>
+  <polygon points="980,228 990,210 1000,228" fill="#0EA5FF" fill-opacity="0.6"/>
+
+  <rect x="1080" y="174" width="340" height="110" rx="12" fill="#0D1E38"/>
+  <rect x="1100" y="190" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <!-- Donut -->
+  <circle cx="1180" cy="237" r="30" fill="none" stroke="#0D2744" stroke-width="12"/>
+  <circle cx="1180" cy="237" r="30" fill="none" stroke="url(#barGrad)" stroke-width="12" stroke-dasharray="113 75" stroke-dashoffset="28" stroke-linecap="round"/>
+  <rect x="1218" y="222" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="1218" y="238" width="60" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.5"/>
+  <rect x="1218" y="254" width="70" height="8" rx="4" fill="#00D1FF" fill-opacity="0.4"/>
+
+  <!-- Area chart (main) -->
+  <rect x="180" y="304" width="820" height="300" rx="12" fill="#0D1E38"/>
+  <rect x="200" y="318" width="120" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="680" y="318" width="60" height="12" rx="6" fill="#0EA5FF" fill-opacity="0.3"/>
+  <rect x="754" y="318" width="60" height="12" rx="6" fill="#00D1FF" fill-opacity="0.3"/>
+  <!-- Area chart shape -->
+  <path d="M200,540 L280,500 L360,510 L440,460 L520,470 L600,420 L680,390 L760,410 L840,370 L920,350 L920,560 L200,560 Z" fill="url(#areaFill)"/>
+  <path d="M200,540 L280,500 L360,510 L440,460 L520,470 L600,420 L680,390 L760,410 L840,370 L920,350" fill="none" stroke="url(#barGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Data points -->
+  <circle cx="280" cy="500" r="5" fill="#0EA5FF"/>
+  <circle cx="440" cy="460" r="5" fill="#0EA5FF"/>
+  <circle cx="600" cy="420" r="5" fill="#00D1FF"/>
+  <circle cx="760" cy="410" r="5" fill="#0EA5FF"/>
+  <circle cx="920" cy="350" r="6" fill="#00D1FF" stroke="#ffffff" stroke-width="2"/>
+  <!-- X-axis labels -->
+  <rect x="200" y="570" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="340" y="570" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="480" y="570" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="620" y="570" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="760" y="570" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="880" y="570" width="40" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+
+  <!-- Right panel: bar chart + funnel -->
+  <rect x="1020" y="304" width="400" height="300" rx="12" fill="#0D1E38"/>
+  <rect x="1040" y="318" width="100" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/>
+  <!-- Horizontal bars -->
+  <rect x="1040" y="348" width="360" height="8" rx="4" fill="#0D2744"/>
+  <rect x="1040" y="348" width="300" height="8" rx="4" fill="url(#barGrad)" fill-opacity="0.9"/>
+  <rect x="1040" y="370" width="360" height="8" rx="4" fill="#0D2744"/>
+  <rect x="1040" y="370" width="240" height="8" rx="4" fill="url(#barGrad)" fill-opacity="0.7"/>
+  <rect x="1040" y="392" width="360" height="8" rx="4" fill="#0D2744"/>
+  <rect x="1040" y="392" width="200" height="8" rx="4" fill="url(#barGrad)" fill-opacity="0.6"/>
+  <rect x="1040" y="414" width="360" height="8" rx="4" fill="#0D2744"/>
+  <rect x="1040" y="414" width="160" height="8" rx="4" fill="url(#barGrad)" fill-opacity="0.5"/>
+  <rect x="1040" y="436" width="360" height="8" rx="4" fill="#0D2744"/>
+  <rect x="1040" y="436" width="110" height="8" rx="4" fill="url(#barGrad)" fill-opacity="0.4"/>
+  <!-- Labels -->
+  <rect x="1040" y="334" width="60" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="1040" y="460" width="80" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.3"/>
+  <rect x="1040" y="476" width="140" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <!-- Pie/donut bottom-right -->
+  <circle cx="1340" cy="530" r="58" fill="none" stroke="#0D2744" stroke-width="20"/>
+  <circle cx="1340" cy="530" r="58" fill="none" stroke="#0EA5FF" stroke-width="20" stroke-dasharray="145 219" stroke-linecap="round"/>
+  <circle cx="1340" cy="530" r="58" fill="none" stroke="#00D1FF" stroke-width="20" stroke-dasharray="73 291" stroke-dashoffset="-145" stroke-linecap="round"/>
+
+  <!-- Bottom row: table + tags -->
+  <rect x="180" y="624" width="1240" height="240" rx="12" fill="#0D1E38"/>
+  <rect x="200" y="638" width="100" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/>
+  <!-- Table header -->
+  <rect x="200" y="660" width="1200" height="28" rx="4" fill="#071525"/>
+  <rect x="220" y="668" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="420" y="668" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="680" y="668" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="940" y="668" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="1160" y="668" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <!-- Rows -->
+  <rect x="200" y="696" width="1200" height="2" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="220" y="704" width="140" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="420" y="704" width="80" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.5"/>
+  <rect x="680" y="704" width="100" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="940" y="704" width="60" height="8" rx="4" fill="#00D1FF" fill-opacity="0.5"/>
+  <rect x="1160" y="700" width="80" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.15" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+
+  <rect x="200" y="724" width="1200" height="2" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="220" y="732" width="120" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="420" y="732" width="80" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.4"/>
+  <rect x="680" y="732" width="90" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="940" y="732" width="70" height="8" rx="4" fill="#00D1FF" fill-opacity="0.4"/>
+  <rect x="1160" y="728" width="80" height="16" rx="8" fill="#00D1FF" fill-opacity="0.1" stroke="#00D1FF" stroke-opacity="0.3" stroke-width="1"/>
+
+  <rect x="200" y="752" width="1200" height="2" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="220" y="760" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="420" y="760" width="80" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.3"/>
+  <rect x="680" y="760" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="940" y="760" width="80" height="8" rx="4" fill="#00D1FF" fill-opacity="0.3"/>
+  <rect x="1160" y="756" width="80" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.08" stroke="#0EA5FF" stroke-opacity="0.2" stroke-width="1"/>
+</svg>

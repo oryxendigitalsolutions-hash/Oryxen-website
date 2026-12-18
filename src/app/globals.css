@@ -49,8 +49,7 @@
 
 /* Base resets & typography */
 html {
-  /* No scroll-behavior: smooth — native scroll only. Anchor links use
-     scrollIntoView; scroll-padding-top handles the sticky navbar offset. */
+  /* scroll-padding-top keeps anchor targets below the sticky navbar */
   scroll-padding-top: 110px;
   background-color: var(--color-background);
   color: var(--color-foreground);
@@ -155,7 +154,8 @@ body {
    Animation helpers
    ========================================================= */
 
-/* Gradient text shine — applied to .text-shine elements */
+/* Gradient text shine — only animates background-position, GPU-friendly.
+   Paused by default; JavaScript adds the class when in view. */
 @keyframes textShine {
   0%   { background-position: 200% center; }
   100% { background-position: -200% center; }
@@ -175,6 +175,14 @@ body {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: textShine 6s linear infinite;
+  /* Pause by default; .text-shine--active re-enables it */
+  animation-play-state: paused;
+}
+
+/* Any ancestor with text-shine--active enables children's animation */
+.text-shine--active .text-shine,
+.text-shine.text-shine--active {
+  animation-play-state: running;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,13 +201,30 @@ body {
   pathLength: 1;
 }
 
-/* Floating blob ambient animation */
+/* Hero logo float */
+@keyframes heroLogoFloat {
+  0%, 100% { transform: translateY(-5px); }
+  50%       { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="heroLogoFloat"] {
+    animation: none !important;
+  }
+}
+
+/* Floating blob ambient animation — keyframes kept for reference but
+   blob-float classes are intentionally removed: animated filter:blur
+   elements force per-frame compositing. Static blur divs are used instead. */
 @keyframes blobFloat {
   0%, 100% { transform: translate(0px, 0px) scale(1); }
   33%       { transform: translate(20px, -20px) scale(1.04); }
   66%       { transform: translate(-15px, 15px) scale(0.97); }
 }
 
+/* blob-float and blob-float-slow intentionally not applied to any element.
+   Keeping keyframes so existing class names compile silently if any stale
+   reference remains, but animation runs for 0.001ms (overridden below). */
 .blob-float {
   animation: blobFloat 18s ease-in-out infinite;
 }

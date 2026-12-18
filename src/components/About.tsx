@@ -48,8 +48,11 @@ export default function About() {
       withDivider
       className="bg-background relative overflow-hidden"
     >
-      {/* Ambient background lighting — CSS blob for continuous loop */}
-      <div className="blob-float absolute top-1/2 left-1/4 -translate-y-1/2 w-[550px] h-[350px] bg-primary/10 rounded-full blur-[140px] pointer-events-none select-none" />
+      {/* Ambient background lighting — static blur, no animation */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[550px] h-[350px] pointer-events-none select-none"
+           style={{ transform: "translateZ(0) translateY(-50%)" }}>
+        <div className="w-full h-full rounded-full bg-primary/10 blur-[80px]" />
+      </div>
 
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-stretch">
@@ -64,7 +67,7 @@ export default function About() {
                 src="/images/about-laptop.png"
                 alt="Oryxen Studios custom laptop setup with glowing metallic logo on back lid"
                 fill
-                priority={false}
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover object-center transform group-hover:scale-103 transition-transform duration-700 ease-out"
               />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Manrope, Alex_Brush, Caveat } from "next/font/google";
 import { MotionProvider } from "@/design-system";
 import Cursor from "@/components/Cursor";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -63,6 +64,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         <MotionProvider>
+          <SmoothScroll />
           <Cursor />
           {children}
         </MotionProvider>

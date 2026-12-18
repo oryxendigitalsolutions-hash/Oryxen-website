@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050A14"/>
+      <stop offset="100%" stop-color="#0A1A33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5FF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0EA5FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5FF"/>
+      <stop offset="100%" stop-color="#00D1FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- Grid -->
+  <g stroke="#0EA5FF" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="125" x2="1600" y2="125"/><line x1="0" y1="250" x2="1600" y2="250"/>
+    <line x1="0" y1="375" x2="1600" y2="375"/><line x1="0" y1="500" x2="1600" y2="500"/>
+    <line x1="0" y1="625" x2="1600" y2="625"/><line x1="0" y1="750" x2="1600" y2="750"/>
+    <line x1="0" y1="875" x2="1600" y2="875"/>
+    <line x1="200" y1="0" x2="200" y2="1000"/><line x1="400" y1="0" x2="400" y2="1000"/>
+    <line x1="600" y1="0" x2="600" y2="1000"/><line x1="800" y1="0" x2="800" y2="1000"/>
+    <line x1="1000" y1="0" x2="1000" y2="1000"/><line x1="1200" y1="0" x2="1200" y2="1000"/>
+    <line x1="1400" y1="0" x2="1400" y2="1000"/>
+  </g>
+
+  <!-- Design canvas / artboard -->
+  <rect x="160" y="100" width="760" height="800" rx="16" fill="#08111F" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1.5"/>
+
+  <!-- Canvas ruler top -->
+  <rect x="160" y="100" width="760" height="30" rx="16" fill="#0D1E38"/>
+  <rect x="160" y="116" width="760" height="14" fill="#0D1E38"/>
+  <!-- Ruler ticks -->
+  <g stroke="#0EA5FF" stroke-opacity="0.2" stroke-width="1">
+    <line x1="220" y1="116" x2="220" y2="130"/><line x1="280" y1="116" x2="280" y2="130"/>
+    <line x1="340" y1="116" x2="340" y2="130"/><line x1="400" y1="116" x2="400" y2="130"/>
+    <line x1="460" y1="116" x2="460" y2="130"/><line x1="520" y1="116" x2="520" y2="130"/>
+    <line x1="580" y1="116" x2="580" y2="130"/><line x1="640" y1="116" x2="640" y2="130"/>
+    <line x1="700" y1="116" x2="700" y2="130"/><line x1="760" y1="116" x2="760" y2="130"/>
+    <line x1="820" y1="116" x2="820" y2="130"/>
+  </g>
+
+  <!-- Canvas ruler left -->
+  <rect x="160" y="130" width="30" height="770" fill="#0D1E38"/>
+  <g stroke="#0EA5FF" stroke-opacity="0.2" stroke-width="1">
+    <line x1="175" y1="190" x2="190" y2="190"/><line x1="175" y1="250" x2="190" y2="250"/>
+    <line x1="175" y1="310" x2="190" y2="310"/><line x1="175" y1="370" x2="190" y2="370"/>
+    <line x1="175" y1="430" x2="190" y2="430"/><line x1="175" y1="490" x2="190" y2="490"/>
+    <line x1="175" y1="550" x2="190" y2="550"/><line x1="175" y1="610" x2="190" y2="610"/>
+    <line x1="175" y1="670" x2="190" y2="670"/><line x1="175" y1="730" x2="190" y2="730"/>
+    <line x1="175" y1="790" x2="190" y2="790"/>
+  </g>
+
+  <!-- Wireframe layout on canvas -->
+  <!-- Header wireframe -->
+  <rect x="210" y="150" width="690" height="50" rx="6" fill="#0D1E38" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="224" y="166" width="80" height="18" rx="4" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="500" y="166" width="40" height="18" rx="4" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="560" y="166" width="40" height="18" rx="4" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="620" y="166" width="40" height="18" rx="4" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="790" y="162" width="90" height="26" rx="13" fill="#0EA5FF" fill-opacity="0.15" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+
+  <!-- Hero wireframe -->
+  <rect x="210" y="216" width="690" height="200" rx="6" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- Hero text placeholders -->
+  <rect x="230" y="250" width="260" height="24" rx="4" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="230" y="284" width="200" height="24" rx="4" fill="#0EA5FF" fill-opacity="0.06"/>
+  <rect x="230" y="316" width="300" height="12" rx="4" fill="#0EA5FF" fill-opacity="0.04"/>
+  <rect x="230" y="334" width="260" height="12" rx="4" fill="#0EA5FF" fill-opacity="0.04"/>
+  <rect x="230" y="356" width="80" height="28" rx="14" fill="#0EA5FF" fill-opacity="0.15" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="322" y="356" width="80" height="28" rx="14" fill="#0EA5FF" fill-opacity="0.06" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1"/>
+  <!-- Hero image placeholder -->
+  <rect x="556" y="230" width="324" height="172" rx="8" fill="#0D1E38" stroke="#0EA5FF" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- X cross on image placeholder -->
+  <line x1="556" y1="230" x2="880" y2="402" stroke="#0EA5FF" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="880" y1="230" x2="556" y2="402" stroke="#0EA5FF" stroke-opacity="0.06" stroke-width="1"/>
+
+  <!-- Cards row wireframe -->
+  <rect x="210" y="432" width="210" height="160" rx="6" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="226" y="452" width="40" height="40" rx="8" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="226" y="502" width="140" height="10" rx="4" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="226" y="520" width="100" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="226" y="536" width="120" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="226" y="556" width="60" height="20" rx="10" fill="#0EA5FF" fill-opacity="0.08"/>
+
+  <rect x="440" y="432" width="210" height="160" rx="6" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="456" y="452" width="40" height="40" rx="8" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="456" y="502" width="140" height="10" rx="4" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="456" y="520" width="100" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="456" y="536" width="120" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="456" y="556" width="60" height="20" rx="10" fill="#0EA5FF" fill-opacity="0.08"/>
+
+  <rect x="670" y="432" width="210" height="160" rx="6" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="686" y="452" width="40" height="40" rx="8" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="686" y="502" width="140" height="10" rx="4" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="686" y="520" width="100" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="686" y="536" width="120" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="686" y="556" width="60" height="20" rx="10" fill="#0EA5FF" fill-opacity="0.08"/>
+
+  <!-- Footer wireframe -->
+  <rect x="210" y="608" width="690" height="80" rx="6" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="226" y="628" width="80" height="16" rx="4" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="500" y="628" width="40" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="560" y="628" width="40" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="620" y="628" width="40" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.05"/>
+  <rect x="226" y="648" width="260" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.04"/>
+
+  <!-- Selection handles on one element -->
+  <circle cx="210" cy="216" r="5" fill="#0EA5FF"/>
+  <circle cx="900" cy="216" r="5" fill="#0EA5FF"/>
+  <circle cx="210" cy="416" r="5" fill="#0EA5FF"/>
+  <circle cx="900" cy="416" r="5" fill="#0EA5FF"/>
+  <circle cx="555" cy="216" r="5" fill="#0EA5FF"/>
+  <circle cx="555" cy="416" r="5" fill="#0EA5FF"/>
+  <rect x="210" y="216" width="690" height="200" rx="0" fill="none" stroke="#0EA5FF" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Dimension annotations -->
+  <line x1="210" y1="700" x2="900" y2="700" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+  <line x1="210" y1="696" x2="210" y2="704" stroke="#0EA5FF" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="900" y1="696" x2="900" y2="704" stroke="#0EA5FF" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="508" y="690" width="68" height="20" rx="10" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="516" y="698" width="52" height="6" rx="3" fill="#0EA5FF" fill-opacity="0.5"/>
+
+  <!-- Right panel: colour palette + components -->
+  <rect x="1000" y="100" width="440" height="800" rx="16" fill="#08111F" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1.5"/>
+
+  <!-- Panel header -->
+  <rect x="1000" y="100" width="440" height="44" rx="16" fill="#0D1E38"/>
+  <rect x="1000" y="124" width="440" height="20" fill="#0D1E38"/>
+  <rect x="1020" y="114" width="80" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.15"/>
+  <rect x="1020" y="118" width="50" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.5"/>
+
+  <!-- Colour swatches section -->
+  <rect x="1020" y="162" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+
+  <rect x="1020" y="184" width="56" height="56" rx="10" fill="#0EA5FF"/>
+  <rect x="1086" y="184" width="56" height="56" rx="10" fill="#00D1FF"/>
+  <rect x="1152" y="184" width="56" height="56" rx="10" fill="#050A14"/>
+  <rect x="1218" y="184" width="56" height="56" rx="10" fill="#0D1E38"/>
+  <rect x="1284" y="184" width="56" height="56" rx="10" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="1350" y="184" width="56" height="56" rx="10" fill="#ffffff" fill-opacity="0.15"/>
+
+  <!-- Hex labels -->
+  <rect x="1022" y="248" width="52" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.5"/>
+  <rect x="1088" y="248" width="52" height="8" rx="4" fill="#00D1FF" fill-opacity="0.5"/>
+  <rect x="1154" y="248" width="52" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="1220" y="248" width="52" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="1286" y="248" width="52" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="1352" y="248" width="52" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+
+  <!-- Typography section -->
+  <rect x="1020" y="276" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="1020" y="300" width="380" height="2" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="1020" y="308" width="200" height="28" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="1020" y="345" width="380" height="2" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="1020" y="353" width="260" height="18" rx="4" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="1020" y="380" width="380" height="2" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="1020" y="388" width="300" height="12" rx="4" fill="#ffffff" fill-opacity="0.04"/>
+  <rect x="1020" y="408" width="380" height="2" fill="#0EA5FF" fill-opacity="0.08"/>
+  <rect x="1020" y="416" width="340" height="10" rx="4" fill="#ffffff" fill-opacity="0.04"/>
+
+  <!-- Components section -->
+  <rect x="1020" y="446" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <!-- Button components -->
+  <rect x="1020" y="468" width="140" height="38" rx="19" fill="url(#barGrad)" fill-opacity="0.9"/>
+  <rect x="1020" y="468" width="140" height="38" rx="19" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="1172" y="468" width="140" height="38" rx="19" fill="#071525" stroke="url(#barGrad)" stroke-width="1.5"/>
+  <rect x="1324" y="468" width="80" height="38" rx="19" fill="#071525" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
+  <!-- Input -->
+  <rect x="1020" y="522" width="380" height="40" rx="10" fill="#071525" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="1036" y="538" width="120" height="8" rx="4" fill="#0EA5FF" fill-opacity="0.3"/>
+  <circle cx="1382" cy="542" r="8" fill="#0EA5FF" fill-opacity="0.2"/>
+  <!-- Badge chips -->
+  <rect x="1020" y="578" width="80" height="26" rx="13" fill="#0EA5FF" fill-opacity="0.15" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="1108" y="578" width="80" height="26" rx="13" fill="#00D1FF" fill-opacity="0.1" stroke="#00D1FF" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="1196" y="578" width="80" height="26" rx="13" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="1284" y="578" width="80" height="26" rx="13" fill="#0EA5FF" fill-opacity="0.08" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1"/>
+
+  <!-- Icon grid -->
+  <rect x="1020" y="626" width="80" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+  <g fill="none" stroke="#0EA5FF" stroke-opacity="0.5" stroke-width="1.5">
+    <!-- Simple icon shapes -->
+    <rect x="1030" y="648" width="30" height="30" rx="6"/>
+    <circle cx="1105" cy="663" r="15"/>
+    <polygon points="1160,648 1190,678 1130,678"/>
+    <rect x="1210" y="648" width="30" height="30" rx="15"/>
+    <line x1="1270" y1="648" x2="1300" y2="678"/><line x1="1300" y1="648" x2="1270" y2="678"/>
+    <rect x="1330" y="648" width="30" height="14" rx="4"/><rect x="1330" y="666" width="30" height="12" rx="4"/>
+    <rect x="1030" y="696" width="30" height="30" rx="4" stroke-dasharray="3 3"/>
+    <circle cx="1105" cy="711" r="10" fill="#0EA5FF" fill-opacity="0.1"/>
+    <line x1="1150" y1="696" x2="1180" y2="696"/><line x1="1150" y1="711" x2="1175" y2="711"/><line x1="1150" y1="726" x2="1170" y2="726"/>
+    <ellipse cx="1225" cy="711" rx="15" ry="10"/>
+    <path d="M1265,696 L1295,696 L1295,726 L1265,726 Z M1265,706 L1295,706"/>
+    <circle cx="1360" cy="711" r="8"/><circle cx="1360" cy="711" r="4" fill="#0EA5FF" fill-opacity="0.3"/>
+  </g>
+
+  <!-- Asset export section -->
+  <rect x="1020" y="748" width="380" height="130" rx="10" fill="#071525"/>
+  <rect x="1030" y="760" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="1030" y="778" width="360" height="1" fill="#0EA5FF" fill-opacity="0.1"/>
+  <rect x="1030" y="788" width="180" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+  <rect x="1310" y="784" width="60" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.15" stroke="#0EA5FF" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="1030" y="808" width="140" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="1310" y="804" width="60" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.08" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="1030" y="828" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="1310" y="824" width="60" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.08" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="1030" y="848" width="120" height="8" rx="4" fill="#ffffff" fill-opacity="0.15"/>
+  <rect x="1310" y="844" width="60" height="16" rx="8" fill="#0EA5FF" fill-opacity="0.08" stroke="#0EA5FF" stroke-opacity="0.15" stroke-width="1"/>
+</svg>

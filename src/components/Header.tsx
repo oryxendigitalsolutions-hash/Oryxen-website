@@ -95,10 +95,10 @@ export default function Header() {
       {/* ── Floating pill navbar ─────────────────────────────────────────── */}
       <header className="fixed top-4 inset-x-0 z-50 flex justify-center pointer-events-none px-4">
         <div
-          className={`pointer-events-auto w-full max-w-[1100px] rounded-full transition-all duration-300 overflow-hidden ${
+          className={`pointer-events-auto w-full max-w-[1100px] rounded-full overflow-hidden ${
             scrolled
-              ? "bg-[#03060B]/90 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
-              : "bg-[#03060B]/60 backdrop-blur-xl border border-white/[0.07]"
+              ? "bg-[#03060B]/90 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+              : "bg-[#03060B]/60 backdrop-blur-md border border-white/[0.07]"
           }`}
         >
           <nav
